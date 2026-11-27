@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.0.0-alpha.5]
+
+### Bug Fixes
+
+- [`219a60724`](https://www.github.com/tauri-apps/tauri/commit/219a607245c79df4c859bf50997bcdcbdbe25ea8) ([#16444](https://www.github.com/tauri-apps/tauri/pull/16444) by [@b84330808](https://www.github.com/tauri-apps/tauri/../../b84330808)) Fix parsing a hex `Color` string panicking when it contains non-ASCII characters, for example `#€€`; it now returns an error. Surrounding whitespace is also trimmed when the string has no leading `#`.
+- [`c51f047e9`](https://www.github.com/tauri-apps/tauri/commit/c51f047e919e2659c822ccd0320919907b0e0c6c) ([#16447](https://www.github.com/tauri-apps/tauri/pull/16447) by [@b84330808](https://www.github.com/tauri-apps/tauri/../../b84330808)) Match file extensions case-insensitively when guessing a MIME type, so files such as `app.JS` or `Logo.SVG` no longer get the fallback type (`text/html` for the `tauri://` and `asset://` protocols).
+- [`a1ea1b5e5`](https://www.github.com/tauri-apps/tauri/commit/a1ea1b5e5ad4b75759fa773b7b78db288128b4af) ([#16453](https://www.github.com/tauri-apps/tauri/pull/16453) by [@b84330808](https://www.github.com/tauri-apps/tauri/../../b84330808)) Keep the drive letter or UNC share of absolute `bundle > resources` and `bundle > externalBin` paths on Windows. Before, a resource on another drive than the current directory, for example `D:/assets/*` in a project on `C:`, failed with a "resource path doesn't exist" error.
+
+### Performance Improvements
+
+- [`0e5809589`](https://www.github.com/tauri-apps/tauri/commit/0e5809589026982976e49718c9a34c68680df0c3) ([#16402](https://www.github.com/tauri-apps/tauri/pull/16402) by [@johncarmack1984](https://www.github.com/tauri-apps/tauri/../../johncarmack1984)) Mark `config::parse::parse_json` and `parse_json5` `#[inline]` so crates that don't call them no longer generate code for the `Config` deserializer.
+
+### What's Changed
+
+- [`3197cd652`](https://www.github.com/tauri-apps/tauri/commit/3197cd6529cadcc907d79880013f0c6894118c84) ([#16641](https://www.github.com/tauri-apps/tauri/pull/16641) by [@github-actions](https://www.github.com/tauri-apps/tauri/../../github-actions)) Renamed `html2` module to `html`.
+
+### Dependencies
+
+- [`b0988c62b`](https://www.github.com/tauri-apps/tauri/commit/b0988c62bf7289d3225b3114dd513298aad2da77) ([#16628](https://www.github.com/tauri-apps/tauri/pull/16628) by [@github-actions](https://www.github.com/tauri-apps/tauri/../../github-actions)) Removed kuchiki/kuchikiki and html5ever based `html-manipulation` and `build` feature flags. dom_query based `build-2` and `html-manipulation-2` were renamed to `build` and `html-manipulation`.
+
 ## [3.0.0-alpha.4]
 
 ### New Features
